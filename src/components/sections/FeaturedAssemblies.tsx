@@ -37,17 +37,33 @@ const featured = [
   },
 ];
 
-export default function FeaturedAssemblies() {
+interface Assembly {
+  title: string;
+  location: string;
+  date: string;
+  description: string;
+  extras: string[];
+}
+
+interface Props {
+  title?: string;
+  assemblies?: Assembly[];
+}
+
+export default function FeaturedAssemblies({
+  title = "Featured IAAM Congress Assemblies",
+  assemblies = featured,
+}: Props) {
   return (
     <section className="flex flex-col items-center gap-11 px-4 sm:px-8 lg:px-[60px]">
       <h2
         className="text-[#474555] text-3xl sm:text-4xl text-center"
         style={{ fontFamily: "'PT Sans', sans-serif" }}
       >
-        Featured IAAM Congress Assemblies
+        {title}
       </h2>
       <div className="flex flex-wrap justify-center gap-4 w-full">
-        {featured.map((item) => (
+        {assemblies.map((item: any) => (
           <CongressCard key={item.title} {...item} variant="featured" />
         ))}
       </div>

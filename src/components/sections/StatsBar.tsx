@@ -1,4 +1,13 @@
-const stats = [
+interface StatItem {
+  value: string;
+  label: string;
+}
+
+interface StatsBarProps {
+  stats?: StatItem[];
+}
+
+const defaultStats: StatItem[] = [
   { value: "15+", label: "Years" },
   { value: "150+", label: "Editions" },
   { value: "15000+", label: "Delegates" },
@@ -6,7 +15,7 @@ const stats = [
   { value: "10000+", label: "Publications" },
 ];
 
-export default function StatsBar() {
+export default function StatsBar({ stats = defaultStats }: StatsBarProps) {
   return (
     <div className="w-full bg-[#1C3E9C] px-4 sm:px-8 lg:px-[60px] py-5 lg:py-4 overflow-hidden">
       {/* Mobile / Tablet: Flex wrap centered */}

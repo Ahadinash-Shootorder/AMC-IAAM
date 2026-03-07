@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model GeneralSettings {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String @default("")
+  type  String @default("text") // text, image, richtext, json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Menu {
+  id       Int     @id @default(autoincrement())
+  label    String
+  url      String  @default("#")
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Page {
+  id       Int       @id @default(autoincrement())
+  name     String
+  slug     String    @unique
+  isActive Boolean   @default(true)
+  sections Section[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Section {
+  id          Int     @id @default(autoincrement())
+  pageId      Int
+  page        Page    @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  sectionType String  // TOPBAR, HERO, STATS_BAR, etc.
+  order       Int     @default(0)
+  content     Json    @default("{}")
+  isActive    Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([pageId])
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "label": "About",
+    "url": "#",
+    "order": 1,
+    "isActive": true
+  },
+  {
+    "id": 2,
+    "label": "Assemblies",
+    "url": "#",
+    "order": 2,
+    "isActive": true
+  },
+  {
+    "id": 3,
+    "label": "Scientific Tracks",
+    "url": "#",
+    "order": 3,
+    "isActive": true
+  },
+  {
+    "id": 4,
+    "label": "Fellow & Awards",
+    "url": "#",
+    "order": 4,
+    "isActive": true
+  },
+  {
+    "id": 5,
+    "label": "Publications",
+    "url": "#",
+    "order": 5,
+    "isActive": true
+  },
+  {
+    "id": 6,
+    "label": "Contacts",
+    "url": "#",
+    "order": 6,
+    "isActive": true
+  }
+]

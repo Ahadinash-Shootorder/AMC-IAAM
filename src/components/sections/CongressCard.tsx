@@ -20,7 +20,7 @@ export default function CongressCard({
   deadline,
 }: CongressCardProps) {
   return (
-    <div className="flex-1 min-w-[260px] max-w-[320px] border border-[rgba(28,62,156,0.20)] rounded p-[13px_13px_23px_13px] flex flex-col">
+    <div className="flex-1 min-w-[260px] max-w-[380px] border border-[rgba(28,62,156,0.20)] rounded p-[13px_13px_23px_13px] flex flex-col">
       {/* Image */}
       <div className="relative w-full h-[140px] rounded overflow-hidden">
         <Image

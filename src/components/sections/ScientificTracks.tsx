@@ -39,32 +39,46 @@ const tracks = [
   },
 ];
 
-export default function ScientificTracks() {
+interface Track {
+  name: string;
+  icon: string;
+}
+
+interface Props {
+  title?: string;
+  tracks?: Track[];
+}
+
+export default function ScientificTracks({
+  title = "Scientific Domains & Research Tracks",
+  tracks: trackItems = tracks,
+}: Props) {
   return (
     <section className="flex flex-col items-center gap-11 px-4 sm:px-8 lg:px-[60px]">
       <h2
         className="text-[#474555] text-3xl sm:text-4xl text-center"
         style={{ fontFamily: "'PT Sans', sans-serif" }}
       >
-        Scientific Domains &amp; Research Tracks
+        {title}
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-[1314px]">
-        {tracks.map((track) => (
+      <div className="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 w-full max-w-[1314px]">
+        {trackItems.map((track) => (
           <div
             key={track.name}
-            className="border border-[rgba(28,62,156,0.20)] rounded-[5px] px-16 py-6 flex flex-col items-center gap-8 hover:shadow-md transition-shadow cursor-pointer group"
+            className="border border-[rgba(28,62,156,0.20)] rounded-[5px] px-2 sm:px-16 py-4 sm:py-6 flex flex-col items-center gap-2 sm:gap-8 hover:shadow-md transition-shadow cursor-pointer group"
           >
-            <div className="w-[107px] h-[107px] bg-[#F9FBFF] rounded flex items-center justify-center">
+            <div className="w-[60px] h-[60px] sm:w-[107px] sm:h-[107px] bg-[#F9FBFF] rounded flex items-center justify-center">
               <Image
                 src={`/${track.icon}`}
                 alt={track.name}
-                width={56}
-                height={56}
-                className="object-contain"
+                width={32}
+                height={32}
+                className="object-contain sm:w-[56px] sm:h-[56px]"
+                style={{ width: 'auto', height: 'auto' }}
               />
             </div>
             <p
-              className="text-[#474555] text-2xl text-center"
+              className="text-[#474555] text-[10px] sm:text-2xl text-center leading-tight"
               style={{ fontFamily: "'PT Sans', sans-serif" }}
             >
               {track.name}

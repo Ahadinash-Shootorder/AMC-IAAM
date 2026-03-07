@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "sectionType": "TOPBAR",
+    "order": 1,
+    "isActive": true,
+    "content": {
+      "leftText": "INTERNATIONAL ASSOCIATION OF ADVANCED MATERIALS (IAAM) ",
+      "rightText": "Observer Organization to UNEP"
+    }
+  },
+  {
+    "id": 2,
+    "sectionType": "HERO",
+    "order": 2,
+    "isActive": true,
+    "content": {
+      "subtitle": "Official Scientific Assembly Series of IAAM",
+      "title": "Advanced Materials Congress",
+      "tagline": "Advancing Materials for a Sustainable and Intelligent Future",
+      "description": "The Advanced Materials Congress serves as the official assembly platform of IAAM, convening global scientific leadership across interdisciplinary domains of materials research and innovation.",
+      "backgroundImage": "/HeroBanner.jpg",
+      "ctaButtons": [
+        {
+          "text": "Submit Abstract",
+          "url": "#",
+          "variant": "filled"
+        },
+        {
+          "text": "Upcoming Assemblies",
+          "url": "#",
+          "variant": "outlined"
+        }
+      ],
+      "bottomStats": [
+        {
+          "text": "Since 2011"
+        },
+        {
+          "text": "120+ Countries"
+        },
+        {
+          "text": "15000+ Delegates"
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "sectionType": "STATS_BAR",
+    "order": 3,
+    "isActive": true,
+    "content": {
+      "stats": [
+        {
+          "value": "15+",
+          "label": "Years"
+        },
+        {
+          "value": "150+",
+          "label": "Editions"
+        },
+        {
+          "value": "15000+",
+          "label": "Delegates"
+        },
+        {
+          "value": "120+",
+          "label": "Countries"
+        },
+        {
+          "value": "10000+",
+          "label": "Publications"
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "sectionType": "FEATURED_ASSEMBLIES",
+    "order": 4,
+    "isActive": true,
+    "content": {
+      "title": "Featured IAAM Congress Assemblies",
+      "assemblies": [
+        {
+          "title": "European Advanced Material Congress",
+          "location": "Miami, USA",
+          "date": "18-21 November 2026",
+          "description": "Thematic congress focusing on emerging materials for energy and sustainability",
+          "extras": [
+            "Includes Fellow Assembly",
+            "Includes Medal Lectures"
+          ]
+        },
+        {
+          "title": "International Symposium on Smart Materials",
+          "location": "San Francisco, USA",
+          "date": "12-15 March 2027",
+          "description": "Exploring innovations in smart materials for various applications",
+          "extras": [
+            "Workshops available",
+            "Keynote speeches from industry leaders"
+          ]
+        },
+        {
+          "title": "Global Conference on Nanotechnology",
+          "location": "Tokyo, Japan",
+          "date": "5-8 August 2027",
+          "description": "Focusing on the latest advancements in nanomaterials and their applications",
+          "extras": [
+            "Networking events",
+            "Panel discussions with experts"
+          ]
+        },
+        {
+          "title": "World Summit on Renewable Energy Materials",
+          "location": "Berlin, Germany",
+          "date": "10-13 July 2027",
+          "description": "Dedicated to the role of materials in renewable energy technologies",
+          "extras": [
+            "Exhibitions from leading companies",
+            "Roundtable discussions"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "sectionType": "UPCOMING_ASSEMBLIES",
+    "order": 5,
+    "isActive": true,
+    "content": {
+      "title": "Upcoming IAAM Congress Assemblies",
+      "assemblies": [
+        {
+          "title": "European Advanced Material Congress",
+          "location": "Miami, USA",
+          "date": "18-21 November 2026",
+          "description": "Thematic congress focusing on emerging materials for energy and sustainability",
+          "extras": [],
+          "deadline": "Abstract Deadline 31 December 2026"
+        },
+        {
+          "title": "Asian Materials Innovation Summit",
+          "location": "Singapore",
+          "date": "22-25 January 2027",
+          "description": "Exploring cutting-edge developments in Asian materials science and technology",
+          "extras": [],
+          "deadline": "Abstract Deadline 15 October 2026"
+        },
+        {
+          "title": "Nordic Congress on Functional Materials",
+          "location": "Stockholm, Sweden",
+          "date": "14-17 April 2027",
+          "description": "Bringing together Nordic and global researchers in functional and smart materials",
+          "extras": [],
+          "deadline": "Abstract Deadline 30 January 2027"
+        },
+        {
+          "title": "Pacific Rim Materials Congress",
+          "location": "Sydney, Australia",
+          "date": "7-10 June 2027",
+          "description": "Annual congress connecting researchers across the Pacific Rim in advanced materials",
+          "extras": [],
+          "deadline": "Abstract Deadline 28 February 2027"
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "sectionType": "SCIENTIFIC_TRACKS",
+    "order": 6,
+    "isActive": true,
+    "content": {
+      "title": "Scientific Domains & Research Tracks",
+      "tracks": [
+        {
+          "name": "Energy Materials",
+          "icon": "Energy.svg"
+        },
+        {
+          "name": "AI & Smart Materials",
+          "icon": "shield_17027324 1.svg"
+        },
+        {
+          "name": "Nanotechnology",
+          "icon": "Frame 191 (1).svg"
+        },
+        {
+          "name": "Biomaterials",
+          "icon": "Frame 191 (2).svg"
+        },
+        {
+          "name": "Sustainable Materials",
+          "icon": "Frame 191 (3).svg"
+        },
+        {
+          "name": "Advanced Manufacturing",
+          "icon": "technology_14551081 1.svg"
+        },
+        {
+          "name": "Quantum Materials",
+          "icon": "Energy.svg"
+        },
+        {
+          "name": "Carbon Capture",
+          "icon": "Frame 191 (4).svg"
+        },
+        {
+          "name": "Functional Composites",
+          "icon": "money_10457860 1.svg"
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "sectionType": "NEWSLETTER",
+    "order": 7,
+    "isActive": true,
+    "content": {
+      "title": "Stay Informed on IAAM Assemblies",
+      "description": "Receive official updated on upcoming assemblies, Scientific programs and Global initiatives"
+    }
+  },
+  {
+    "id": 8,
+    "sectionType": "PARTNERSHIPS",
+    "order": 8,
+    "isActive": true,
+    "content": {
+      "title": "Institutional Partnerships and Industry Collaborations",
+      "description": "Receive official updated on upcoming assemblies, Scientific programs and Global initiatives",
+      "buttonText": "Become a Partner",
+      "buttonUrl": "#",
+      "imageUrl": "/IPIC.png"
+    }
+  }
+]

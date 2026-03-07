@@ -2,16 +2,29 @@
 import { useState } from "react";
 import Image from "next/image";
 
-const navLinks = [
-  "About",
-  "Assemblies",
-  "Scientific Tracks",
-  "Fellow & Awards",
-  "Publications",
-  "Contacts",
+interface NavLink {
+  label: string;
+  url: string;
+}
+
+interface NavbarProps {
+  links?: NavLink[];
+  logoUrl?: string;
+}
+
+const defaultLinks: NavLink[] = [
+  { label: "About", url: "#" },
+  { label: "Assemblies", url: "#" },
+  { label: "Scientific Tracks", url: "#" },
+  { label: "Fellow & Awards", url: "#" },
+  { label: "Publications", url: "#" },
+  { label: "Contacts", url: "#" },
 ];
 
-export default function Navbar() {
+export default function Navbar({
+  links = defaultLinks,
+  logoUrl = "Logo.svg",
+}: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -20,7 +33,7 @@ export default function Navbar() {
         {/* Logo */}
         <div className="flex items-center">
           <Image
-            src="Logo.svg"
+            src={logoUrl}
             alt="AWC Logo"
             width={109}
             height={41}
@@ -30,13 +43,13 @@ export default function Navbar() {
 
         {/* Desktop Nav */}
         <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <a
-              key={link}
-              href="#"
+              key={link.label}
+              href={link.url}
               className="text-[#474555] text-base hover:text-[#193590] transition-colors whitespace-nowrap"
             >
-              {link}
+              {link.label}
             </a>
           ))}
         </div>
@@ -72,13 +85,13 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {menuOpen && (
         <div className="lg:hidden mt-4 flex flex-col gap-4 pb-4 border-t border-gray-100 pt-4">
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <a
-              key={link}
-              href="#"
+              key={link.label}
+              href={link.url}
               className="text-[#474555] text-base hover:text-[#193590] transition-colors"
             >
-              {link}
+              {link.label}
             </a>
           ))}
           <a
