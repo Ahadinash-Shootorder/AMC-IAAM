@@ -1,23 +1,41 @@
 {
-    "siteTitle": "Advanced Materials Congress | IAAM",
-    "siteDescription": "The official scientific assembly platform of IAAM — advancing materials for a sustainable and intelligent future.",
-    "metaTitle": "Advanced Materials Congress | IAAM",
-    "metaDescription": "The official scientific assembly platform of IAAM — advancing materials for a sustainable and intelligent future.",
-    "ogTitle": "Advanced Materials Congress | IAAM",
-    "ogDescription": "The official scientific assembly platform of IAAM — advancing materials for a sustainable and intelligent future.",
-    "copyright": "Advance Material Congress Powered By IAAM",
-    "cookiesDetails": "",
-    "logoUrl": "/Logo.svg",
-    "faviconUrl": "",
-    "location": "Stockholm, Sweden",
-    "accreditation": "Observer Organization to UNEP",
-    "accreditationFile": "Accreditation File No. 1252/2024",
-    "footerLinks": [
-        { "label": "About IAAM", "url": "#" },
-        { "label": "Fellow Nomination", "url": "#" },
-        { "label": "Journals", "url": "#" },
-        { "label": "Articles of Association", "url": "#" },
-        { "label": "Conferences", "url": "#" },
-        { "label": "Net-Zero Charter", "url": "#" }
-    ]
+  "siteTitle": "Advanced Materials Congress | IAAM",
+  "siteDescription": "The official scientific assembly platform of IAAM — advancing materials for a sustainable and intelligent future.",
+  "metaTitle": "Advanced Materials Congress | IAAM",
+  "metaDescription": "The official scientific assembly platform of IAAM — advancing materials for a sustainable and intelligent future.",
+  "ogTitle": "Advanced Materials Congress | IAAM",
+  "ogDescription": "The official scientific assembly platform of IAAM — advancing materials for a sustainable and intelligent future.",
+  "copyright": "Advance Material Congress Powered By IAAM",
+  "cookiesDetails": "",
+  "logoUrl": "/uploads/general/branding/AMC-Logo.svg",
+  "faviconUrl": "/uploads/general/branding/icon.svg",
+  "location": "Stockholm, Sweden",
+  "accreditation": "Observer Organization to UNEP",
+  "accreditationFile": "Accreditation File No. 1252/2024",
+  "footerLinks": [
+    {
+      "label": "About IAAM",
+      "url": "#"
+    },
+    {
+      "label": "Fellow Nomination",
+      "url": "#"
+    },
+    {
+      "label": "Journals",
+      "url": "#"
+    },
+    {
+      "label": "Articles of Association",
+      "url": "#"
+    },
+    {
+      "label": "Conferences",
+      "url": "#"
+    },
+    {
+      "label": "Net-Zero Charter",
+      "url": "#"
+    }
+  ]
 }

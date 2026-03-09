@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 const inputStyle: React.CSSProperties = {
     width: "100%",
@@ -93,18 +94,13 @@ export default function EditPartnerships() {
                     />
                 </div>
                 <div style={{ marginBottom: 16 }}>
-                    <label style={labelStyle}>Image URL</label>
-                    <input
-                        style={inputStyle}
+                    <ImageUpload 
+                        label="Section Image"
                         value={(data as any).imageUrl || ""}
-                        onChange={(e) => setData({ ...data, imageUrl: e.target.value } as any)}
-                        placeholder="/IPIC.png"
+                        onUpload={(url: string) => setData({ ...data, imageUrl: url } as any)}
+                        page="home"
+                        section="partnerships"
                     />
-                    {(data as any).imageUrl && (
-                        <div style={{ marginTop: 8, maxWidth: 200 }}>
-                            <img src={(data as any).imageUrl} style={{ width: "100%", borderRadius: 4 }} />
-                        </div>
-                    )}
                 </div>
                 <div style={{ marginBottom: 16 }}>
                     <label style={labelStyle}>Description</label>

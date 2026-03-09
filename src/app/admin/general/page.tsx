@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 const inputStyle: React.CSSProperties = {
     width: "100%",
@@ -315,40 +316,20 @@ export default function GeneralSettings() {
                         gap: 20,
                     }}
                 >
-                    <div>
-                        <label style={labelStyle}>Logo URL / Path</label>
-                        <input
-                            style={inputStyle}
-                            value={settings.logoUrl}
-                            onChange={(e) => handleChange("logoUrl", e.target.value)}
-                        />
-                        {settings.logoUrl && (
-                            <div
-                                style={{
-                                    marginTop: 8,
-                                    padding: 12,
-                                    background: "#f9f9f9",
-                                    borderRadius: 4,
-                                    textAlign: "center",
-                                }}
-                            >
-                                <img
-                                    src={settings.logoUrl}
-                                    alt="Logo preview"
-                                    style={{ maxHeight: 50 }}
-                                />
-                            </div>
-                        )}
-                    </div>
-                    <div>
-                        <label style={labelStyle}>Favicon URL / Path</label>
-                        <input
-                            style={inputStyle}
-                            value={settings.faviconUrl}
-                            onChange={(e) => handleChange("faviconUrl", e.target.value)}
-                            placeholder="/favicon.ico"
-                        />
-                    </div>
+                    <ImageUpload 
+                        label="Logo URL / Path"
+                        value={settings.logoUrl}
+                        onUpload={(url: string) => handleChange("logoUrl", url)}
+                        page="general"
+                        section="branding"
+                    />
+                    <ImageUpload 
+                        label="Favicon URL / Path"
+                        value={settings.faviconUrl}
+                        onUpload={(url: string) => handleChange("faviconUrl", url)}
+                        page="general"
+                        section="branding"
+                    />
                 </div>
             </div>
 

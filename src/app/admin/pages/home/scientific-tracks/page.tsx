@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 const inputStyle: React.CSSProperties = {
     width: "100%",
@@ -145,8 +146,13 @@ export default function EditScientificTracks() {
                             <input style={inputStyle} value={track.name} onChange={(e) => updateTrack(i, "name", e.target.value)} />
                         </div>
                         <div>
-                            <label style={labelStyle}>Icon Filename (e.g. Energy.svg)</label>
-                            <input style={inputStyle} value={track.icon} onChange={(e) => updateTrack(i, "icon", e.target.value)} />
+                            <ImageUpload 
+                                label="Icon (SVG/Image)"
+                                value={track.icon}
+                                onUpload={(url: string) => updateTrack(i, "icon", url)}
+                                page="home"
+                                section="scientific-tracks"
+                            />
                         </div>
                     </div>
                 ))}

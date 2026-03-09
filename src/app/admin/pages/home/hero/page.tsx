@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import ImageUpload from "@/components/admin/ImageUpload";
 
 const inputStyle: React.CSSProperties = {
     width: "100%",
@@ -176,13 +177,13 @@ export default function EditHero() {
                 <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                     {/* Media */}
                     <div style={{ background: "#fff", borderRadius: 8, padding: 24, boxShadow: "0 1px 4px rgba(0,0,0,0.06)", border: "1px solid #eee" }}>
-                        <h3 style={{ fontSize: 18, fontWeight: 600, color: "#193590", marginBottom: 20 }}>Background Image</h3>
-                        <input style={inputStyle} value={data.backgroundImage} onChange={(e) => setData({ ...data, backgroundImage: e.target.value })} />
-                        {data.backgroundImage && (
-                            <div style={{ marginTop: 12, borderRadius: 4, overflow: "hidden", border: "1px solid #ddd" }}>
-                                <img src={data.backgroundImage} alt="Preview" style={{ width: "100%", display: "block" }} />
-                            </div>
-                        )}
+                        <ImageUpload
+                            label="Background Image"
+                            value={data.backgroundImage}
+                            onUpload={(url: string) => setData({ ...data, backgroundImage: url })}
+                            page="home"
+                            section="hero"
+                        />
                     </div>
 
                     {/* Bottom Stats */}
