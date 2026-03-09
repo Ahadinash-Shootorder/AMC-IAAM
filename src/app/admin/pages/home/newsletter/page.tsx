@@ -23,6 +23,7 @@ export default function EditNewsletter() {
     const [data, setData] = useState({
         title: "",
         description: "",
+        buttonText: "",
     });
     const [loading, setLoading] = useState(true);
     const [saved, setSaved] = useState(false);
@@ -37,7 +38,7 @@ export default function EditNewsletter() {
                     const section = sections.find((s: any) => s.sectionType === "NEWSLETTER");
                     if (section) {
                         setDynamicId(section.id);
-                        setData(section.content || { title: "", description: "" });
+                        setData(section.content || { title: "", description: "", buttonText: "" });
                     }
                 }
             } catch (error) {
@@ -89,6 +90,15 @@ export default function EditNewsletter() {
                         style={inputStyle}
                         value={data.title}
                         onChange={(e) => setData({ ...data, title: e.target.value })}
+                    />
+                </div>
+                <div style={{ marginBottom: 16 }}>
+                    <label style={labelStyle}>Button Text</label>
+                    <input
+                        style={inputStyle}
+                        value={data.buttonText}
+                        onChange={(e) => setData({ ...data, buttonText: e.target.value })}
+                        placeholder="Subscribe"
                     />
                 </div>
                 <div>

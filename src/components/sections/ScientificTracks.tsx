@@ -1,43 +1,4 @@
-import Image from "next/image";
-
-const tracks = [
-  {
-    name: "Energy Materials",
-    icon: "Energy.svg",
-  },
-  {
-    name: "AI & Smart Materials",
-    icon: "shield_17027324 1.svg",
-  },
-  {
-    name: "Nanotechnology",
-    icon: "Frame 191 (1).svg",
-  },
-  {
-    name: "Biomaterials",
-    icon: "Frame 191 (2).svg",
-  },
-  {
-    name: "Sustainable Materials",
-    icon: "Frame 191 (3).svg",
-  },
-  {
-    name: "Advanced Manufacturing",
-    icon: "technology_14551081 1.svg",
-  },
-  {
-    name: "Quantum Materials",
-    icon: "Energy.svg",
-  },
-  {
-    name: "Carbon Capture",
-    icon: "Frame 191 (4).svg",
-  },
-  {
-    name: "Functional Composites",
-    icon: "money_10457860 1.svg",
-  },
-];
+import LazyImage from "@/components/ui/LazyImage";
 
 interface Track {
   name: string;
@@ -74,7 +35,7 @@ export default function ScientificTracks({
             className="border border-[rgba(28,62,156,0.20)] rounded-[5px] px-2 sm:px-16 py-4 sm:py-6 flex flex-col items-center gap-2 sm:gap-8 hover:shadow-md transition-shadow cursor-pointer group"
           >
             <div className="w-[60px] h-[60px] sm:w-[107px] sm:h-[107px] bg-[#F9FBFF] rounded flex items-center justify-center">
-              <Image
+              <LazyImage
                 src={getIconSrc(track.icon)}
                 alt={track.name}
                 width={32}

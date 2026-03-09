@@ -223,7 +223,8 @@
     "isActive": true,
     "content": {
       "title": "Stay Informed on IAAM Assemblies",
-      "description": "Receive official updated on upcoming assemblies, Scientific programs and Global initiatives"
+      "description": "Receive official updated on upcoming assemblies, Scientific programs and Global initiatives",
+      "buttonText": "Subscribe"
     }
   },
   {
@@ -233,10 +234,16 @@
     "isActive": true,
     "content": {
       "title": "Institutional Partnerships and Industry Collaborations",
-      "description": "Receive official updated on upcoming assemblies, Scientific programs and Global initiatives",
+      "description": "The Advanced Materials Congress ecosystem is strengthened by strategic partnerships with leading academic institutions, research organizations, and industrial partners globally.",
       "buttonText": "Become a Partner",
       "buttonUrl": "#",
-      "imageUrl": "/IPIC.png"
+      "partners": [
+        {
+          "name": "IAAM Institutional Partner",
+          "logo": "/IPIC.png",
+          "url": "#"
+        }
+      ]
     }
   }
 ]

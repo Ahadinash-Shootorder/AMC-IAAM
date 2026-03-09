@@ -81,6 +81,14 @@ export default function EditStatsBar() {
         setStats(updated);
     };
 
+    const moveStat = (index: number, direction: "up" | "down") => {
+        const updated = [...stats];
+        const newIndex = direction === "up" ? index - 1 : index + 1;
+        if (newIndex < 0 || newIndex >= updated.length) return;
+        [updated[index], updated[newIndex]] = [updated[newIndex], updated[index]];
+        setStats(updated);
+    };
+
     if (loading) return <div>Loading...</div>;
 
     return (
@@ -107,6 +115,10 @@ export default function EditStatsBar() {
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                     {stats.map((stat, i) => (
                         <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", padding: 12, border: "1px solid #eee", borderRadius: 6 }}>
+                            <div style={{ display: "flex", gap: 4 }}>
+                                <button onClick={() => moveStat(i, "up")} disabled={i === 0} style={{ padding: "2px 6px", background: "#f9f9f9", border: "1px solid #ddd", borderRadius: 3, cursor: i === 0 ? "not-allowed" : "pointer" }}>▲</button>
+                                <button onClick={() => moveStat(i, "down")} disabled={i === stats.length - 1} style={{ padding: "2px 6px", background: "#f9f9f9", border: "1px solid #ddd", borderRadius: 3, cursor: i === stats.length - 1 ? "not-allowed" : "pointer" }}>▼</button>
+                            </div>
                             <div style={{ flex: 1 }}>
                                 <label style={labelStyle}>Value</label>
                                 <input style={inputStyle} value={stat.value} onChange={(e) => updateStat(i, "value", e.target.value)} placeholder="e.g. 15000+" />
@@ -115,7 +127,7 @@ export default function EditStatsBar() {
                                 <label style={labelStyle}>Label</label>
                                 <input style={inputStyle} value={stat.label} onChange={(e) => updateStat(i, "label", e.target.value)} placeholder="e.g. Delegates" />
                             </div>
-                            <button onClick={() => deleteStat(i)} style={{ marginTop: 22, padding: "8px 12px", background: "#fff2f0", color: "#cf1322", border: "none", borderRadius: 4, cursor: "pointer", fontSize: 13 }}>Delete</button>
+                            <button onClick={() => deleteStat(i)} style={{ marginTop: 22, padding: "8px 12px", background: "#fff2f0", color: "#cf1322", border: "none", borderRadius: 4, cursor: "pointer", fontSize: 13 }}>✕</button>
                         </div>
                     ))}
                     {stats.length === 0 && <p style={{ textAlign: "center", color: "#888", padding: "20px" }}>No stats added yet.</p>}

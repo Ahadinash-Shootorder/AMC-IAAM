@@ -1,4 +1,4 @@
-import Image from "next/image";
+import LazyImage from "@/components/ui/LazyImage";
 
 interface CongressCardProps {
   title: string;
@@ -27,7 +27,7 @@ export default function CongressCard({
     <div className="flex-1 min-w-[260px] max-w-[380px] border border-[rgba(28,62,156,0.20)] rounded p-[13px_13px_23px_13px] flex flex-col">
       {/* Image */}
       <div className="relative w-full h-[140px] rounded overflow-hidden">
-        <Image
+        <LazyImage
           src={imageUrl || "/Frame_Image.png"}
           alt={title}
           fill
@@ -36,7 +36,7 @@ export default function CongressCard({
       </div>
 
       {/* Content */}
-      <div className="flex flex-col gap-[19px] flex-1">
+      <div className="flex flex-col gap-[19px] flex-1 pt-4">
         <h3
           className="text-[#474555] text-2xl"
           style={{ fontFamily: "'PT Sans', sans-serif" }}

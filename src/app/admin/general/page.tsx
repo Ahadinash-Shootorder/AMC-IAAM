@@ -35,6 +35,11 @@ interface FooterLink {
     url: string;
 }
 
+interface SocialLink {
+    platform: string;
+    url: string;
+}
+
 export default function GeneralSettings() {
     const [settings, setSettings] = useState({
         siteTitle: "",
@@ -51,6 +56,7 @@ export default function GeneralSettings() {
         accreditation: "",
         accreditationFile: "",
         footerLinks: [] as FooterLink[],
+        socialLinks: [] as SocialLink[],
         submitAbstractText: "",
         submitAbstractUrl: "",
     });
@@ -66,15 +72,16 @@ export default function GeneralSettings() {
                     const data = await res.json();
                     let footerLinks = data.footerLinks;
                     if (typeof footerLinks === 'string') {
-                        try {
-                            footerLinks = JSON.parse(footerLinks);
-                        } catch (e) {
-                            footerLinks = [];
-                        }
+                        try { footerLinks = JSON.parse(footerLinks); } catch (e) { footerLinks = []; }
+                    }
+                    let socialLinks = data.socialLinks;
+                    if (typeof socialLinks === 'string') {
+                        try { socialLinks = JSON.parse(socialLinks); } catch (e) { socialLinks = []; }
                     }
                     setSettings({
                         ...data,
                         footerLinks: Array.isArray(footerLinks) ? footerLinks : [],
+                        socialLinks: Array.isArray(socialLinks) ? socialLinks : [],
                     });
                 }
             } catch (error) {
@@ -113,6 +120,30 @@ export default function GeneralSettings() {
         if (newIndex < 0 || newIndex >= updated.length) return;
         [updated[index], updated[newIndex]] = [updated[newIndex], updated[index]];
         handleChange("footerLinks", updated);
+    };
+
+    const addSocialLink = () => {
+        const updated = [...settings.socialLinks, { platform: "facebook", url: "#" }];
+        handleChange("socialLinks", updated);
+    };
+
+    const deleteSocialLink = (index: number) => {
+        const updated = settings.socialLinks.filter((_, i) => i !== index);
+        handleChange("socialLinks", updated);
+    };
+
+    const updateSocialLink = (index: number, field: keyof SocialLink, value: string) => {
+        const updated = [...settings.socialLinks];
+        updated[index] = { ...updated[index], [field]: value };
+        handleChange("socialLinks", updated);
+    };
+
+    const moveSocialLink = (index: number, direction: "up" | "down") => {
+        const updated = [...settings.socialLinks];
+        const newIndex = direction === "up" ? index - 1 : index + 1;
+        if (newIndex < 0 || newIndex >= updated.length) return;
+        [updated[index], updated[newIndex]] = [updated[newIndex], updated[index]];
+        handleChange("socialLinks", updated);
     };
 
     const handleSave = async () => {
@@ -406,6 +437,45 @@ export default function GeneralSettings() {
                             }
                         />
                     </div>
+                </div>
+            </div>
+
+            {/* Social Media */}
+            <div style={sectionBoxStyle}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, paddingBottom: 12, borderBottom: "1px solid #eee" }}>
+                    <h3 style={{ fontSize: 17, fontWeight: 600, color: "#193590", margin: 0 }}>Social Media Profiles</h3>
+                    <button onClick={addSocialLink} style={{ padding: "6px 12px", background: "#f0f4ff", color: "#193590", border: "1px solid #193590", borderRadius: 4, cursor: "pointer", fontSize: 13, fontWeight: 600 }}>+ Add Link</button>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                    {settings.socialLinks.map((link, i) => (
+                        <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", padding: 12, border: "1px solid #eee", borderRadius: 6 }}>
+                            <div style={{ display: "flex", gap: 4 }}>
+                                <button onClick={() => moveSocialLink(i, "up")} disabled={i === 0} style={{ padding: "2px 6px", background: "#f9f9f9", border: "1px solid #ddd", borderRadius: 3, cursor: i === 0 ? "not-allowed" : "pointer" }}>▲</button>
+                                <button onClick={() => moveSocialLink(i, "down")} disabled={i === settings.socialLinks.length - 1} style={{ padding: "2px 6px", background: "#f9f9f9", border: "1px solid #ddd", borderRadius: 3, cursor: i === settings.socialLinks.length - 1 ? "not-allowed" : "pointer" }}>▼</button>
+                            </div>
+                            <div style={{ flex: 1 }}>
+                                <label style={labelStyle}>Platform</label>
+                                <select 
+                                    style={inputStyle} 
+                                    value={link.platform} 
+                                    onChange={(e) => updateSocialLink(i, "platform", e.target.value)}
+                                >
+                                    <option value="facebook">Facebook</option>
+                                    <option value="twitter">Twitter / X</option>
+                                    <option value="linkedin">LinkedIn</option>
+                                    <option value="instagram">Instagram</option>
+                                    <option value="youtube">YouTube</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div style={{ flex: 2 }}>
+                                <label style={labelStyle}>Profile URL</label>
+                                <input style={inputStyle} value={link.url} onChange={(e) => updateSocialLink(i, "url", e.target.value)} placeholder="https://..." />
+                            </div>
+                            <button onClick={() => deleteSocialLink(i)} style={{ marginTop: 22, padding: "8px 12px", background: "#fff2f0", color: "#cf1322", border: "none", borderRadius: 4, cursor: "pointer", fontSize: 13 }}>✕</button>
+                        </div>
+                    ))}
+                    {settings.socialLinks.length === 0 && <p style={{ textAlign: "center", color: "#888", padding: "10px" }}>No social links added yet.</p>}
                 </div>
             </div>
 

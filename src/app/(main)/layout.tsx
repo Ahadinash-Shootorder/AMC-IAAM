@@ -61,6 +61,7 @@ export default async function MainLayout({
         orgName={settings?.siteTitle}
         copyright={settings?.copyright}
         links={settings?.footerLinks}
+        socialLinks={settings?.socialLinks}
         location={settings?.location}
         accreditation={settings?.accreditation}
         accreditationFile={settings?.accreditationFile}

@@ -53,7 +53,7 @@ export default function EditHero() {
                     const section = sections.find((s: any) => s.sectionType === "HERO");
                     if (section) {
                         setDynamicId(section.id);
-                        setData(section.content || data);
+                        setData(section.content);
                     }
                 }
             } catch (error) {
@@ -95,6 +95,14 @@ export default function EditHero() {
         setData({ ...data, ctaButtons: updated });
     };
 
+    const moveCta = (index: number, direction: "up" | "down") => {
+        const updated = [...data.ctaButtons];
+        const newIndex = direction === "up" ? index - 1 : index + 1;
+        if (newIndex < 0 || newIndex >= updated.length) return;
+        [updated[index], updated[newIndex]] = [updated[newIndex], updated[index]];
+        setData({ ...data, ctaButtons: updated });
+    };
+
     const addStat = () => {
         setData({ ...data, bottomStats: [...data.bottomStats, { text: "New Stat" }] });
     };
@@ -106,6 +114,14 @@ export default function EditHero() {
     const updateStat = (index: number, value: string) => {
         const updated = [...data.bottomStats];
         updated[index] = { text: value };
+        setData({ ...data, bottomStats: updated });
+    };
+
+    const moveStat = (index: number, direction: "up" | "down") => {
+        const updated = [...data.bottomStats];
+        const newIndex = direction === "up" ? index - 1 : index + 1;
+        if (newIndex < 0 || newIndex >= updated.length) return;
+        [updated[index], updated[newIndex]] = [updated[newIndex], updated[index]];
         setData({ ...data, bottomStats: updated });
     };
 
@@ -158,6 +174,10 @@ export default function EditHero() {
                         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                             {data.ctaButtons.map((btn, i) => (
                                 <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", padding: 12, border: "1px solid #eee", borderRadius: 6 }}>
+                                    <div style={{ display: "flex", gap: 4 }}>
+                                        <button onClick={() => moveCta(i, "up")} disabled={i === 0} style={{ padding: "2px 6px", background: "#f9f9f9", border: "1px solid #ddd", borderRadius: 3, cursor: i === 0 ? "not-allowed" : "pointer" }}>▲</button>
+                                        <button onClick={() => moveCta(i, "down")} disabled={i === data.ctaButtons.length - 1} style={{ padding: "2px 6px", background: "#f9f9f9", border: "1px solid #ddd", borderRadius: 3, cursor: i === data.ctaButtons.length - 1 ? "not-allowed" : "pointer" }}>▼</button>
+                                    </div>
                                     <input style={{ ...inputStyle, flex: 1 }} value={btn.text} onChange={(e) => updateCta(i, "text", e.target.value)} placeholder="Text" />
                                     <input style={{ ...inputStyle, flex: 1 }} value={btn.url} onChange={(e) => updateCta(i, "url", e.target.value)} placeholder="URL" />
                                     <select 
@@ -196,6 +216,10 @@ export default function EditHero() {
                         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                             {data.bottomStats.map((stat, i) => (
                                 <div key={i} style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                                    <div style={{ display: "flex", gap: 3 }}>
+                                        <button onClick={() => moveStat(i, "up")} disabled={i === 0} style={{ padding: "1px 4px", fontSize: 10, background: "#f9f9f9", border: "1px solid #ddd", borderRadius: 3, cursor: i === 0 ? "not-allowed" : "pointer" }}>▲</button>
+                                        <button onClick={() => moveStat(i, "down")} disabled={i === data.bottomStats.length - 1} style={{ padding: "1px 4px", fontSize: 10, background: "#f9f9f9", border: "1px solid #ddd", borderRadius: 3, cursor: i === data.bottomStats.length - 1 ? "not-allowed" : "pointer" }}>▼</button>
+                                    </div>
                                     <input style={inputStyle} value={stat.text} onChange={(e) => updateStat(i, e.target.value)} />
                                     <button onClick={() => removeStat(i)} style={{ padding: "6px", color: "#cf1322", background: "none", border: "none", cursor: "pointer" }}>✕</button>
                                 </div>

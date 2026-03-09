@@ -1,4 +1,4 @@
-import Image from "next/image";
+import LazyImage from "@/components/ui/LazyImage";
 
 interface CtaButton {
   text: string;
@@ -20,17 +20,6 @@ interface HeroProps {
   bottomStats?: BottomStat[];
 }
 
-const defaultCtaButtons: CtaButton[] = [
-  { text: "Submit Abstract", url: "#", variant: "filled" },
-  { text: "Upcoming Assemblies", url: "#", variant: "outlined" },
-];
-
-const defaultBottomStats: BottomStat[] = [
-  { text: "Since 2011" },
-  { text: "120+ Countries" },
-  { text: "15000+ Delegates" },
-];
-
 export default function Hero({
   subtitle,
   title,
@@ -44,7 +33,7 @@ export default function Hero({
   return (
     <section className="relative overflow-hidden w-full min-h-[537px] lg:h-[537px] flex flex-col justify-between">
       {/* Background image */}
-      <Image
+      <LazyImage
         src={bgImage}
         alt={title || "Congress Assembly"}
         fill

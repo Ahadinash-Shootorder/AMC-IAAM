@@ -1,11 +1,18 @@
-import Image from "next/image";
+"use client";
+import LazyImage from "@/components/ui/LazyImage";
 
-interface Props {
+interface Partner {
+  name: string;
+  logo: string;
+  url: string;
+}
+
+interface PartnershipsProps {
   title?: string;
   description?: string;
   buttonText?: string;
   buttonUrl?: string;
-  imageUrl?: string;
+  partners?: Partner[];
 }
 
 export default function Partnerships({
@@ -13,44 +20,47 @@ export default function Partnerships({
   description,
   buttonText,
   buttonUrl,
-  imageUrl
-}: Props) {
-  if (!title) return null;
+  partners = [],
+}: PartnershipsProps) {
+  if (!partners || partners.length === 0) return null;
 
-  const imgPath = imageUrl || "/IPIC.png";
   return (
-    <section className="flex flex-col lg:flex-row items-start gap-[60px] lg:gap-[101px] px-4 sm:px-8 lg:px-[60px]">
-      {/* Left Text */}
-      <div className="flex flex-col gap-[40px] lg:gap-[87px] flex-1 max-w-[622px]">
-        <div className="flex flex-col gap-[30px]">
+    <section className="w-full px-4 sm:px-8 lg:px-[60px] py-[60px] flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-[100px] max-w-[1440px] mx-auto">
+      {/* Left Content */}
+      <div className="flex-1 flex flex-col gap-[40px] lg:gap-[87px]">
+        <div className="flex flex-col gap-[20px] lg:gap-[30px]">
           <h2
-            className="text-[#474555] text-3xl sm:text-4xl leading-[1.35]"
-            style={{ fontFamily: "'PT Sans', sans-serif", maxWidth: "483px" }}
+            className="text-[#474555] text-3xl sm:text-[40px] leading-tight sm:leading-[54px]"
+            style={{ fontFamily: "'PT Sans', sans-serif" }}
           >
             {title}
           </h2>
           <p
-            className="text-[#474555] text-base sm:text-lg whitespace-pre-line"
+            className="text-[#474555] text-base sm:text-[18px]"
             style={{ fontFamily: "'Open Sans', sans-serif" }}
           >
             {description}
           </p>
         </div>
-        <a
-          href={buttonUrl}
-          className="self-start bg-[#193590] text-white text-lg px-3 py-[13px] rounded-[3px] hover:bg-[#1C3E9C] transition-colors"
-        >
-          {buttonText}
-        </a>
+
+        <div>
+          <a
+            href={buttonUrl || "#"}
+            className="bg-[#193590] text-white text-base sm:text-[18px] px-6 py-3 rounded-[3px] hover:bg-[#1C3E9C] transition-colors inline-block"
+            style={{ fontFamily: "'Helvetica', sans-serif" }}
+          >
+            {buttonText}
+          </a>
+        </div>
       </div>
 
-      {/* Right Image */}
-      <div className="relative w-full lg:w-[597px] h-[300px] sm:h-[395px] bg-[#FCFCFC] rounded-[7px] overflow-hidden flex-shrink-0">
-        <Image
-          src={imgPath}
-          alt="Institutional Partnership"
+      {/* Right Image Container */}
+      <div className="w-full lg:w-[597px] h-[300px] sm:h-[395px] relative bg-[#FCFCFC] rounded-[7px] overflow-hidden shrink-0">
+        <LazyImage
+          src={partners[0]?.logo || "/IPIC.png"}
+          alt={partners[0]?.name || title || "Partnerships"}
           fill
-          className="object-cover rounded-[7px]"
+          className="object-cover rounded-[12px] bg-white"
         />
       </div>
     </section>

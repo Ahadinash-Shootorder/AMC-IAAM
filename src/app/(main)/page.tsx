@@ -47,13 +47,13 @@ export default async function Home() {
         <FeaturedAssemblies title={featuredData.title} assemblies={featuredData.assemblies} />
         <UpcomingAssemblies title={upcomingData.title} assemblies={upcomingData.assemblies} />
         <ScientificTracks title={tracksData.title} tracks={tracksData.tracks} />
-        <Newsletter title={newsletterData.title} description={newsletterData.description} />
+        <Newsletter title={newsletterData.title} description={newsletterData.description} buttonText={newsletterData.buttonText} />
         <Partnerships 
           title={partnershipsData.title} 
           description={partnershipsData.description} 
           buttonText={partnershipsData.buttonText} 
           buttonUrl={partnershipsData.buttonUrl} 
-          imageUrl={partnershipsData.imageUrl}
+          partners={partnershipsData.partners}
         />
       </div>
     </div>

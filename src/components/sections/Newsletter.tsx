@@ -4,14 +4,16 @@ import { useState } from "react";
 interface Props {
   title?: string;
   description?: string;
+  buttonText?: string;
 }
 
 export default function Newsletter({
   title,
-  description
+  description,
+  buttonText = "Subscribe"
 }: Props) {
-  if (!title) return null;
   const [email, setEmail] = useState("");
+  if (!title) return null;
 
   return (
     <section className="w-full bg-[#F3F6FF] px-4 sm:px-8 lg:px-[60px] py-[45px] flex flex-col items-center gap-[52px]">
@@ -36,10 +38,10 @@ export default function Newsletter({
           placeholder="Email Address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="flex-1 h-[56px] sm:h-[47px] px-5 sm:px-4 bg-white border-2 sm:border border-[#D9D9D9] rounded-[4px] sm:rounded-[1px] text-base text-[#474555] placeholder-[rgba(0,0,0,0.4)] outline-none focus:border-[#193590] transition-colors"
+          className="w-full h-[56px] px-5 bg-white border border-[#D9D9D9] rounded-[4px] text-base text-[#474555] placeholder-[rgba(0,0,0,0.4)] outline-none focus:border-[#193590] transition-colors sm:w-auto sm:flex-1 sm:h-[47px] sm:px-4 sm:rounded-[1px] sm:border sm:border-[#D9D9D9]"
         />
         <button className="h-[56px] sm:h-[47px] bg-[#193590] text-white text-lg px-3 py-2 sm:py-[9px] rounded-[4px] sm:rounded-[3px] hover:bg-[#1C3E9C] transition-colors whitespace-nowrap font-bold sm:font-normal">
-          Subscribe
+          {buttonText}
         </button>
       </div>
     </section>

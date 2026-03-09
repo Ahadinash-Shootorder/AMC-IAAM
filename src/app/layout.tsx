@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import fs from "fs";
-import path from "path";
 import "./globals.css";
 
 interface Settings {
@@ -14,32 +12,30 @@ interface Settings {
   logoUrl?: string;
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const settingsPath = path.join(process.cwd(), "data", "settings.json");
-  let settings: Settings = {
-    siteTitle: "Advanced Materials Congress | IAAM",
-    siteDescription: "The official scientific assembly platform of IAAM — advancing materials for a sustainable and intelligent future.",
-  };
+import prisma from "@/lib/prisma";
 
-  try {
-    if (fs.existsSync(settingsPath)) {
-      settings = JSON.parse(fs.readFileSync(settingsPath, "utf-8"));
-    }
-  } catch (e) {
-    console.error("Error reading settings for metadata:", e);
-  }
+export async function generateMetadata(): Promise<Metadata> {
+  const dbSettings = await prisma.generalSettings.findMany();
+  const settings = dbSettings.reduce((acc, curr) => {
+    acc[curr.key] = curr.value;
+    return acc;
+  }, {} as Record<string, any>);
+
+  const siteTitle = settings.siteTitle || "Advanced Materials Congress | IAAM";
+  const siteDesc = settings.siteDescription || "Official scientific assembly platform of IAAM";
 
   return {
-    title: settings.metaTitle || settings.siteTitle,
-    description: settings.metaDescription || settings.siteDescription,
+    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+    title: settings.metaTitle || siteTitle,
+    description: settings.metaDescription || siteDesc,
     icons: {
       icon: settings.faviconUrl || "/favicon.ico",
       shortcut: settings.faviconUrl || "/favicon.ico",
       apple: settings.faviconUrl || "/favicon.ico",
     },
     openGraph: {
-      title: settings.ogTitle || settings.siteTitle,
-      description: settings.ogDescription || settings.siteDescription,
+      title: settings.ogTitle || settings.metaTitle || siteTitle,
+      description: settings.ogDescription || settings.metaDescription || siteDesc,
       images: [settings.logoUrl || ""],
     },
   };

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
+import Image from "next/image";
 
 interface ImageUploadProps {
     value?: string;
@@ -99,17 +100,18 @@ export default function ImageUpload({ value, onUpload, page, section, label }: I
             >
                 {preview ? (
                     <div style={{ width: "100%", position: "relative" }}>
-                        <img
-                            src={preview}
-                            alt="Preview"
-                            style={{ 
-                                maxWidth: "100%", 
-                                maxHeight: 300, 
-                                borderRadius: 4, 
-                                display: "block",
-                                margin: "0 auto" 
-                            }}
-                        />
+                        <div style={{ width: "100%", position: "relative", minHeight: 200 }}>
+                            <Image
+                                src={preview}
+                                alt="Preview"
+                                fill
+                                style={{ 
+                                    objectFit: "contain",
+                                    borderRadius: 4, 
+                                }}
+                                unoptimized={preview.startsWith('blob:')}
+                            />
+                        </div>
                         <div style={{ marginTop: 12, display: "flex", gap: 10, justifyContent: "center" }}>
                             <button
                                 onClick={() => fileInputRef.current?.click()}
