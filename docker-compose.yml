@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: amc-iaam-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: amc-iaam
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: amc-iaam-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@db:5432/amc-iaam"
+      NEXTAUTH_SECRET: "my-super-secret-nextauth-token"
+      NEXTAUTH_URL: "http://localhost:3000"
+      ADMIN_EMAIL: "admin@example.com"
+      ADMIN_PASSWORD: "password123"
+    depends_on:
+      - db
+    volumes:
+      - ./public/uploads:/app/public/uploads
+
+volumes:
+  postgres_data:

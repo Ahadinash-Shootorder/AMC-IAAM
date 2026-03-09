@@ -51,6 +51,8 @@ export default function GeneralSettings() {
         accreditation: "",
         accreditationFile: "",
         footerLinks: [] as FooterLink[],
+        submitAbstractText: "",
+        submitAbstractUrl: "",
     });
 
     const [loading, setLoading] = useState(true);
@@ -62,9 +64,17 @@ export default function GeneralSettings() {
                 const res = await fetch("/api/admin/general");
                 if (res.ok) {
                     const data = await res.json();
+                    let footerLinks = data.footerLinks;
+                    if (typeof footerLinks === 'string') {
+                        try {
+                            footerLinks = JSON.parse(footerLinks);
+                        } catch (e) {
+                            footerLinks = [];
+                        }
+                    }
                     setSettings({
                         ...data,
-                        footerLinks: data.footerLinks || [],
+                        footerLinks: Array.isArray(footerLinks) ? footerLinks : [],
                     });
                 }
             } catch (error) {
@@ -219,6 +229,30 @@ export default function GeneralSettings() {
                                 handleChange("siteDescription", e.target.value)
                             }
                         />
+                    </div>
+                </div>
+
+                <div style={{ marginTop: 24, padding: 16, background: "#f9f9f9", borderRadius: 6, border: "1px solid #eee" }}>
+                    <h4 style={{ fontSize: 14, fontWeight: 600, color: "#193590", marginBottom: 12, margin: 0 }}>Global CTA Configuration (Navbar Button)</h4>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 12 }}>
+                        <div>
+                            <label style={labelStyle}>CTA Button Text</label>
+                            <input
+                                style={inputStyle}
+                                value={settings.submitAbstractText || ""}
+                                onChange={(e) => handleChange("submitAbstractText", e.target.value)}
+                                placeholder="e.g. Submit Abstract"
+                            />
+                        </div>
+                        <div>
+                            <label style={labelStyle}>CTA Button URL</label>
+                            <input
+                                style={inputStyle}
+                                value={settings.submitAbstractUrl || ""}
+                                onChange={(e) => handleChange("submitAbstractUrl", e.target.value)}
+                                placeholder="e.g. /submit"
+                            />
+                        </div>
                     </div>
                 </div>
             </div>

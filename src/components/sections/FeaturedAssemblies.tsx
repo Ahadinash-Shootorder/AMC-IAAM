@@ -51,9 +51,10 @@ interface Props {
 }
 
 export default function FeaturedAssemblies({
-  title = "Featured IAAM Congress Assemblies",
-  assemblies = featured,
+  title,
+  assemblies = [],
 }: Props) {
+  if (!assemblies || assemblies.length === 0) return null;
   return (
     <section className="flex flex-col items-center gap-11 px-4 sm:px-8 lg:px-[60px]">
       <h2
@@ -64,7 +65,13 @@ export default function FeaturedAssemblies({
       </h2>
       <div className="flex flex-wrap justify-center gap-4 w-full">
         {assemblies.map((item: any) => (
-          <CongressCard key={item.title} {...item} variant="featured" />
+          <CongressCard 
+            key={item.title} 
+            {...item} 
+            variant="featured" 
+            imageUrl={item.imageUrl}
+            detailsUrl={item.detailsUrl}
+          />
         ))}
       </div>
     </section>

@@ -1,5 +1,3 @@
-import fs from "fs";
-import path from "path";
 import Hero from "@/components/sections/Hero";
 import StatsBar from "@/components/sections/StatsBar";
 import FeaturedAssemblies from "@/components/sections/FeaturedAssemblies";
@@ -7,37 +5,26 @@ import UpcomingAssemblies from "@/components/sections/UpcomingAssemblies";
 import ScientificTracks from "@/components/sections/ScientificTracks";
 import Newsletter from "@/components/sections/Newsletter";
 import Partnerships from "@/components/sections/Partnerships";
-
-function getHomeData() {
-  const dataDir = path.join(process.cwd(), "data");
-
-  const readJson = (file: string) => {
-    try {
-      const filePath = path.join(dataDir, file);
-      if (fs.existsSync(filePath)) {
-        return JSON.parse(fs.readFileSync(filePath, "utf-8"));
-      }
-    } catch (e) {
-      console.error(`Error reading ${file}:`, e);
-    }
-    return null;
-  };
-
-  return {
-    sections: readJson("sections.json") || [],
-  };
-}
+import prisma from "@/lib/prisma";
 
 export default async function Home() {
-  const { sections } = getHomeData();
+  const sections = await prisma.section.findMany({
+    where: {
+      page: { slug: 'home' }
+    },
+    orderBy: { order: 'asc' }
+  });
 
-  const heroData = sections.find((s: any) => s.sectionType === "HERO")?.content || {};
-  const statsBarData = sections.find((s: any) => s.sectionType === "STATS_BAR")?.content || {};
-  const featuredData = sections.find((s: any) => s.sectionType === "FEATURED_ASSEMBLIES")?.content || {};
-  const upcomingData = sections.find((s: any) => s.sectionType === "UPCOMING_ASSEMBLIES")?.content || {};
-  const tracksData = sections.find((s: any) => s.sectionType === "SCIENTIFIC_TRACKS")?.content || {};
-  const newsletterData = sections.find((s: any) => s.sectionType === "NEWSLETTER")?.content || {};
-  const partnershipsData = sections.find((s: any) => s.sectionType === "PARTNERSHIPS")?.content || {};
+  const getSectionContent = (type: string) => 
+    (sections.find((s) => s.sectionType === type)?.content as any) || {};
+
+  const heroData = getSectionContent("HERO");
+  const statsBarData = getSectionContent("STATS_BAR");
+  const featuredData = getSectionContent("FEATURED_ASSEMBLIES");
+  const upcomingData = getSectionContent("UPCOMING_ASSEMBLIES");
+  const tracksData = getSectionContent("SCIENTIFIC_TRACKS");
+  const newsletterData = getSectionContent("NEWSLETTER");
+  const partnershipsData = getSectionContent("PARTNERSHIPS");
 
   return (
     <div className="w-full overflow-x-hidden">

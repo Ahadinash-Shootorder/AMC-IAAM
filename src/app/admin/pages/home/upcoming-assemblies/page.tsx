@@ -19,6 +19,8 @@ const labelStyle: React.CSSProperties = {
     marginBottom: 6,
 };
 
+import ImageUpload from "@/components/admin/ImageUpload";
+
 interface Assembly {
     title: string;
     location: string;
@@ -26,6 +28,8 @@ interface Assembly {
     description: string;
     extras: string[];
     deadline: string;
+    imageUrl?: string;
+    detailsUrl?: string;
 }
 
 export default function EditUpcomingAssemblies() {
@@ -35,7 +39,7 @@ export default function EditUpcomingAssemblies() {
     });
     const [loading, setLoading] = useState(true);
     const [saved, setSaved] = useState(false);
-    const sectionId = 5; // From data/sections.json
+    const [dynamicId, setDynamicId] = useState<number | null>(null);
 
     useEffect(() => {
         async function fetchSection() {
@@ -45,6 +49,7 @@ export default function EditUpcomingAssemblies() {
                     const sections = await res.json();
                     const section = sections.find((s: any) => s.sectionType === "UPCOMING_ASSEMBLIES");
                     if (section) {
+                        setDynamicId(section.id);
                         setData(section.content || { title: "", assemblies: [] });
                     }
                 }
@@ -62,7 +67,7 @@ export default function EditUpcomingAssemblies() {
             const res = await fetch("/api/admin/sections", {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ id: sectionId, content: data }),
+                body: JSON.stringify({ id: dynamicId, content: data }),
             });
             if (res.ok) {
                 setSaved(true);
@@ -81,6 +86,8 @@ export default function EditUpcomingAssemblies() {
             description: "",
             extras: [],
             deadline: "",
+            imageUrl: "",
+            detailsUrl: "#",
         };
         setData({ ...data, assemblies: [...data.assemblies, newItem] });
     };
@@ -169,7 +176,26 @@ export default function EditUpcomingAssemblies() {
                             </div>
                         </div>
                         <label style={labelStyle}>Description</label>
-                        <textarea style={{ ...inputStyle, minHeight: 80 }} value={assembly.description} onChange={(e) => updateAssembly(i, "description", e.target.value)} />
+                        <textarea style={{ ...inputStyle, minHeight: 80, marginBottom: 16 }} value={assembly.description} onChange={(e) => updateAssembly(i, "description", e.target.value)} />
+
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                            <ImageUpload 
+                                label="Card Image"
+                                value={assembly.imageUrl || ""}
+                                onUpload={(url: string) => updateAssembly(i, "imageUrl", url)}
+                                page="home"
+                                section="upcoming-assemblies"
+                            />
+                            <div>
+                                <label style={labelStyle}>Details Page URL</label>
+                                <input 
+                                    style={inputStyle} 
+                                    value={assembly.detailsUrl || ""} 
+                                    onChange={(e) => updateAssembly(i, "detailsUrl", e.target.value)}
+                                    placeholder="e.g. /assemblies/miami"
+                                />
+                            </div>
+                        </div>
                     </div>
                 ))}
             </div>

@@ -32,7 +32,7 @@ export default function EditScientificTracks() {
     });
     const [loading, setLoading] = useState(true);
     const [saved, setSaved] = useState(false);
-    const sectionId = 6; // From data/sections.json
+    const [dynamicId, setDynamicId] = useState<number | null>(null);
 
     useEffect(() => {
         async function fetchSection() {
@@ -42,6 +42,7 @@ export default function EditScientificTracks() {
                     const sections = await res.json();
                     const section = sections.find((s: any) => s.sectionType === "SCIENTIFIC_TRACKS");
                     if (section) {
+                        setDynamicId(section.id);
                         setData(section.content || { title: "", tracks: [] });
                     }
                 }
@@ -59,7 +60,7 @@ export default function EditScientificTracks() {
             const res = await fetch("/api/admin/sections", {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ id: sectionId, content: data }),
+                body: JSON.stringify({ id: dynamicId, content: data }),
             });
             if (res.ok) {
                 setSaved(true);

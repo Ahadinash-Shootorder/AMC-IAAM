@@ -15,7 +15,8 @@ const defaultStats: StatItem[] = [
   { value: "10000+", label: "Publications" },
 ];
 
-export default function StatsBar({ stats = defaultStats }: StatsBarProps) {
+export default function StatsBar({ stats = [] }: StatsBarProps) {
+  if (!stats || stats.length === 0) return null;
   return (
     <div className="w-full bg-[#1C3E9C] px-4 sm:px-8 lg:px-[60px] py-5 lg:py-4 overflow-hidden">
       {/* Mobile / Tablet: Flex wrap centered */}

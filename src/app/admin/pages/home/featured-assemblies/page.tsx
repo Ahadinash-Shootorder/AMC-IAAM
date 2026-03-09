@@ -19,12 +19,16 @@ const labelStyle: React.CSSProperties = {
     marginBottom: 6,
 };
 
+import ImageUpload from "@/components/admin/ImageUpload";
+
 interface Assembly {
     title: string;
     location: string;
     date: string;
     description: string;
     extras: string[];
+    imageUrl?: string;
+    detailsUrl?: string;
 }
 
 export default function EditFeaturedAssemblies() {
@@ -34,7 +38,7 @@ export default function EditFeaturedAssemblies() {
     });
     const [loading, setLoading] = useState(true);
     const [saved, setSaved] = useState(false);
-    const sectionId = 4; // From data/sections.json
+    const [dynamicId, setDynamicId] = useState<number | null>(null);
 
     useEffect(() => {
         async function fetchSection() {
@@ -44,6 +48,7 @@ export default function EditFeaturedAssemblies() {
                     const sections = await res.json();
                     const section = sections.find((s: any) => s.sectionType === "FEATURED_ASSEMBLIES");
                     if (section) {
+                        setDynamicId(section.id);
                         setData(section.content || { title: "", assemblies: [] });
                     }
                 }
@@ -61,7 +66,7 @@ export default function EditFeaturedAssemblies() {
             const res = await fetch("/api/admin/sections", {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ id: sectionId, content: data }),
+                body: JSON.stringify({ id: dynamicId, content: data }),
             });
             if (res.ok) {
                 setSaved(true);
@@ -79,6 +84,8 @@ export default function EditFeaturedAssemblies() {
             date: "",
             description: "",
             extras: [],
+            imageUrl: "",
+            detailsUrl: "#",
         };
         setData({ ...data, assemblies: [...data.assemblies, newItem] });
     };
@@ -167,7 +174,26 @@ export default function EditFeaturedAssemblies() {
                             </div>
                         </div>
                         <label style={labelStyle}>Description</label>
-                        <textarea style={{ ...inputStyle, minHeight: 80 }} value={assembly.description} onChange={(e) => updateAssembly(i, "description", e.target.value)} />
+                        <textarea style={{ ...inputStyle, minHeight: 80, marginBottom: 16 }} value={assembly.description} onChange={(e) => updateAssembly(i, "description", e.target.value)} />
+                        
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                            <ImageUpload 
+                                label="Card Image"
+                                value={assembly.imageUrl || ""}
+                                onUpload={(url: string) => updateAssembly(i, "imageUrl", url)}
+                                page="home"
+                                section="featured-assemblies"
+                            />
+                            <div>
+                                <label style={labelStyle}>Details Page URL</label>
+                                <input 
+                                    style={inputStyle} 
+                                    value={assembly.detailsUrl || ""} 
+                                    onChange={(e) => updateAssembly(i, "detailsUrl", e.target.value)}
+                                    placeholder="e.g. /assemblies/miami"
+                                />
+                            </div>
+                        </div>
                     </div>
                 ))}
             </div>

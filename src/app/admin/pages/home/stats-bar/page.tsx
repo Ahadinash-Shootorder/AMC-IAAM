@@ -28,7 +28,7 @@ export default function EditStatsBar() {
     const [stats, setStats] = useState<StatItem[]>([]);
     const [loading, setLoading] = useState(true);
     const [saved, setSaved] = useState(false);
-    const sectionId = 2; // From data/sections.json
+    const [dynamicId, setDynamicId] = useState<number | null>(null);
 
     useEffect(() => {
         async function fetchSection() {
@@ -38,6 +38,7 @@ export default function EditStatsBar() {
                     const sections = await res.json();
                     const section = sections.find((s: any) => s.sectionType === "STATS_BAR");
                     if (section) {
+                        setDynamicId(section.id);
                         setStats(section.content?.stats || []);
                     }
                 }
@@ -55,7 +56,7 @@ export default function EditStatsBar() {
             const res = await fetch("/api/admin/sections", {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ id: sectionId, content: { stats } }),
+                body: JSON.stringify({ id: dynamicId, content: { stats } }),
             });
             if (res.ok) {
                 setSaved(true);

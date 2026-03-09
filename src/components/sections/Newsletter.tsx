@@ -7,9 +7,10 @@ interface Props {
 }
 
 export default function Newsletter({
-  title = "Stay Informed on IAAM Assemblies",
-  description = "Receive official updated on upcoming assemblies, Scientific programs and Global initiatives"
+  title,
+  description
 }: Props) {
+  if (!title) return null;
   const [email, setEmail] = useState("");
 
   return (

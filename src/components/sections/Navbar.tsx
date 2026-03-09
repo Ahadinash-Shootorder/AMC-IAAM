@@ -10,6 +10,8 @@ interface NavLink {
 interface NavbarProps {
   links?: NavLink[];
   logoUrl?: string;
+  ctaText?: string;
+  ctaUrl?: string;
 }
 
 const defaultLinks: NavLink[] = [
@@ -22,10 +24,13 @@ const defaultLinks: NavLink[] = [
 ];
 
 export default function Navbar({
-  links = defaultLinks,
-  logoUrl = "Logo.svg",
+  links = [],
+  logoUrl,
+  ctaText = "Submit Abstract",
+  ctaUrl = "#",
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const logoSrc = logoUrl || "/Logo.svg";
 
   return (
     <nav className="bg-white shadow-[0_1px_11px_rgba(0,0,0,0.04)] border border-[#FBFBFB] px-4 sm:px-8 lg:px-[60px] py-4">
@@ -33,8 +38,8 @@ export default function Navbar({
         {/* Logo */}
         <div className="flex items-center">
           <Image
-            src={logoUrl}
-            alt="AWC Logo"
+            src={logoSrc}
+            alt="IAAM Logo"
             width={109}
             height={41}
             className="h-10 w-auto"
@@ -57,10 +62,10 @@ export default function Navbar({
         {/* Submit Abstract Button */}
         <div className="hidden lg:flex">
           <a
-            href="#"
+            href={ctaUrl}
             className="bg-[#193590] text-white text-lg px-3 py-[13px] rounded-[3px] hover:bg-[#1C3E9C] transition-colors whitespace-nowrap"
           >
-            Submit Abstract
+            {ctaText}
           </a>
         </div>
 
@@ -95,10 +100,10 @@ export default function Navbar({
             </a>
           ))}
           <a
-            href="#"
+            href={ctaUrl}
             className="bg-[#193590] text-white text-base px-3 py-3 rounded-[3px] text-center hover:bg-[#1C3E9C] transition-colors"
           >
-            Submit Abstract
+            {ctaText}
           </a>
         </div>
       )}

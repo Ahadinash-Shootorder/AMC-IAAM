@@ -8,6 +8,8 @@ interface CongressCardProps {
   extras: string[];
   variant?: "featured" | "upcoming";
   deadline?: string;
+  imageUrl?: string;
+  detailsUrl?: string;
 }
 
 export default function CongressCard({
@@ -18,13 +20,15 @@ export default function CongressCard({
   extras,
   variant = "featured",
   deadline,
+  imageUrl,
+  detailsUrl = "#",
 }: CongressCardProps) {
   return (
     <div className="flex-1 min-w-[260px] max-w-[380px] border border-[rgba(28,62,156,0.20)] rounded p-[13px_13px_23px_13px] flex flex-col">
       {/* Image */}
       <div className="relative w-full h-[140px] rounded overflow-hidden">
         <Image
-          src="/Frame_Image.png"
+          src={imageUrl || "/Frame_Image.png"}
           alt={title}
           fill
           className="object-cover"
@@ -80,7 +84,7 @@ export default function CongressCard({
       {/* Fixed bottom button */}
       <div className="mt-auto">
         <a
-          href="#"
+          href={detailsUrl}
           className="flex items-center gap-1 text-[#1C3E9C] text-lg hover:gap-2 transition-all mt-4"
         >
           {variant === "featured" ? "Assembly Details" : "View Details"}

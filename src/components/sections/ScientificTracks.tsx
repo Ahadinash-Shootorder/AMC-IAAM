@@ -50,9 +50,15 @@ interface Props {
 }
 
 export default function ScientificTracks({
-  title = "Scientific Domains & Research Tracks",
-  tracks: trackItems = tracks,
+  title,
+  tracks: trackItems = [],
 }: Props) {
+  if (!trackItems || trackItems.length === 0) return null;
+
+  const getIconSrc = (icon: string) => {
+    if (icon.startsWith('/') || icon.startsWith('http')) return icon;
+    return `/${icon}`;
+  };
   return (
     <section className="flex flex-col items-center gap-11 px-4 sm:px-8 lg:px-[60px]">
       <h2
@@ -69,7 +75,7 @@ export default function ScientificTracks({
           >
             <div className="w-[60px] h-[60px] sm:w-[107px] sm:h-[107px] bg-[#F9FBFF] rounded flex items-center justify-center">
               <Image
-                src={`/${track.icon}`}
+                src={getIconSrc(track.icon)}
                 alt={track.name}
                 width={32}
                 height={32}

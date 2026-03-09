@@ -32,20 +32,21 @@ const defaultBottomStats: BottomStat[] = [
 ];
 
 export default function Hero({
-  subtitle = "Official Scientific Assembly Series of IAAM",
-  title = "Advanced Materials Congress",
-  tagline = "Advancing Materials for a Sustainable and Intelligent Future",
-  description = "The Advanced Materials Congress serves as the official assembly platform of IAAM, convening global scientific leadership across interdisciplinary domains of materials research and innovation.",
-  backgroundImage = "/HeroBanner.jpg",
-  ctaButtons = defaultCtaButtons,
-  bottomStats = defaultBottomStats,
+  subtitle,
+  title,
+  tagline,
+  description,
+  backgroundImage,
+  ctaButtons = [],
+  bottomStats = [],
 }: HeroProps) {
+  const bgImage = backgroundImage || "/HeroBanner.jpg";
   return (
     <section className="relative overflow-hidden w-full min-h-[537px] lg:h-[537px] flex flex-col justify-between">
       {/* Background image */}
       <Image
-        src={backgroundImage}
-        alt="Congress Assembly"
+        src={bgImage}
+        alt={title || "Congress Assembly"}
         fill
         className="object-cover"
         priority
@@ -79,7 +80,7 @@ export default function Hero({
             <div
               className="text-[#474555] text-sm sm:text-base max-w-[730px]"
               style={{ fontFamily: "'Open Sans', sans-serif" }}
-              dangerouslySetInnerHTML={{ __html: description }}
+              dangerouslySetInnerHTML={{ __html: description || "" }}
             />
           </div>
 

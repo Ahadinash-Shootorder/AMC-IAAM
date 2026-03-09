@@ -26,7 +26,7 @@ export default function EditTopBar() {
     });
     const [loading, setLoading] = useState(true);
     const [saved, setSaved] = useState(false);
-    const sectionId = 1; // From data/sections.json
+    const [dynamicId, setDynamicId] = useState<number | null>(null);
 
     useEffect(() => {
         async function fetchSection() {
@@ -36,6 +36,7 @@ export default function EditTopBar() {
                     const sections = await res.json();
                     const topbar = sections.find((s: any) => s.sectionType === "TOPBAR");
                     if (topbar) {
+                        setDynamicId(topbar.id);
                         setData(topbar.content);
                     }
                 }
@@ -53,7 +54,7 @@ export default function EditTopBar() {
             const res = await fetch("/api/admin/sections", {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ id: sectionId, content: data }),
+                body: JSON.stringify({ id: dynamicId, content: data }),
             });
             if (res.ok) {
                 setSaved(true);

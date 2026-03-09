@@ -54,9 +54,10 @@ interface Props {
 }
 
 export default function UpcomingAssemblies({
-  title = "Upcoming IAAM Congress Assemblies",
-  assemblies = upcoming,
+  title,
+  assemblies = [],
 }: Props) {
+  if (!assemblies || assemblies.length === 0) return null;
   return (
     <section className="flex flex-col items-center gap-11 px-4 sm:px-8 lg:px-[60px]">
       <h2
@@ -67,7 +68,13 @@ export default function UpcomingAssemblies({
       </h2>
       <div className="flex flex-wrap justify-center gap-4 w-full">
         {assemblies.map((item: any) => (
-          <CongressCard key={item.title} {...item} variant="upcoming" />
+          <CongressCard 
+            key={item.title} 
+            {...item} 
+            variant="upcoming" 
+            imageUrl={item.imageUrl}
+            detailsUrl={item.detailsUrl}
+          />
         ))}
       </div>
     </section>

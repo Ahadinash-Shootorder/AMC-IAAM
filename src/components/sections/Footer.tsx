@@ -22,13 +22,14 @@ const defaultLinks: FooterLink[] = [
 ];
 
 export default function Footer({
-  orgName = "International Association of Advance Material",
-  location = "Stockholm, Sweden",
-  accreditation = "Observer Organization to UNEP",
-  accreditationFile = "Accreditation File No. 1252/2024",
-  copyright = "Advance Material Congress Powered By IAAM",
-  links = defaultLinks,
+  orgName,
+  location,
+  accreditation,
+  accreditationFile,
+  copyright,
+  links = [],
 }: FooterProps) {
+  if (!orgName) return null;
   return (
     <footer className="bg-[#193590] px-4 sm:px-8 lg:px-[60px] py-10 flex flex-col items-center gap-10 overflow-hidden">
       {/* Org Name */}

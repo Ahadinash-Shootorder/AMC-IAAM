@@ -9,12 +9,15 @@ interface Props {
 }
 
 export default function Partnerships({
-  title = "Institutional Partnerships and Industry Collaborations",
-  description = "Receive official updated on upcoming assemblies, Scientific programs and Global initiatives",
-  buttonText = "Become a Partner",
-  buttonUrl = "#",
-  imageUrl = "/IPIC.png"
+  title,
+  description,
+  buttonText,
+  buttonUrl,
+  imageUrl
 }: Props) {
+  if (!title) return null;
+
+  const imgPath = imageUrl || "/IPIC.png";
   return (
     <section className="flex flex-col lg:flex-row items-start gap-[60px] lg:gap-[101px] px-4 sm:px-8 lg:px-[60px]">
       {/* Left Text */}
@@ -44,7 +47,7 @@ export default function Partnerships({
       {/* Right Image */}
       <div className="relative w-full lg:w-[597px] h-[300px] sm:h-[395px] bg-[#FCFCFC] rounded-[7px] overflow-hidden flex-shrink-0">
         <Image
-          src={imageUrl}
+          src={imgPath}
           alt="Institutional Partnership"
           fill
           className="object-cover rounded-[7px]"
